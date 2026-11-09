@@ -33,6 +33,7 @@ Then run `/setup-agent-ready-codebase` in the project to set up. On a project th
 
 Each project gets only the jobs below that its profile calls for, each done by a tool you chose. A static landing page, for example, gets lint, component tests, and pull request screenshots, and none of the backend, e2e, or mutation machinery.
 
+- A pinned toolchain, so one command gives an agent on a new machine or worktree the runtimes and CLI tools the project needs
 - Parallel worktrees that do not collide on ports, installs, containers or files
 - Lint checks that read every file type in the repo, one script per tool, with rules that catch unsafe types and weak tests
 - Stricter compiler settings and lint rules that reject code the checker cannot verify, each one only if you accept it

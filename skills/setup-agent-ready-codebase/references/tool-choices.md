@@ -6,6 +6,7 @@ A row applies only when the project has its job. A job in italics names its cond
 
 | Job | Options (recommended first) | Why the first |
 | --- | --- | --- |
+| Toolchain manager (runtimes and CLI tools) | [mise](https://mise.jdx.dev/), devbox, asdf | one `mise.toml` pins every runtime and CLI in any language; `mise install` needs no prompt, and its `postinstall` hook sees the pinned tools, so it can run the dependency install as the one install command. A shell that skips the profile which activates mise reaches the pinned tools through `mise exec --` |
 | Dependency manager | pnpm, npm, yarn; Python: uv, poetry; Go modules; cargo | pnpm and uv share a global store, so each worktree costs links rather than copies |
 | Dev-server ports and URLs | portless, a free-port helper in the dev script, Compose-assigned ports | a free port per run and a name per branch, with no port in any file |
 | Backend (new parts) | the project's own; TypeScript: Hono, Fastify, Express; Python: FastAPI; Go: net/http | typed handlers and a small surface |
@@ -52,5 +53,5 @@ To count a level's findings before the user decides, pass the stricter settings 
 - When a tool the project needs cannot run on that release yet, the project still takes the latest, and only that tool gets the older one, isolated where the project cannot resolve it (a nested workspace package that depends on it). `docs/stack.md` names the hold-back and its reason in that tool's row, so it is dropped once the tool catches up. For example, `astro check` loads TypeScript through the JavaScript API that TypeScript 7 and tsrs no longer ship, so it runs from its own package with TypeScript 6 while the project checks with tsrs.
 - List only tools with an OSI-approved open-source license that is free for commercial use, and no paid tier needed for the job. Check the license before adding a row. Hosted-only, source-available (BSL, SSPL) and proprietary tools stay out.
 - Prefer a tool with a command-line interface and deterministic output, since agents run it in every worktree with no account.
-- Recommend a tool the project can run with only Docker present on the machine.
+- Recommend a tool the project can run with only Docker and the toolchain manager present on the machine.
 - When the user names a tool absent from this table, accept it if it meets the bullets above, and say so in the report when it does not.

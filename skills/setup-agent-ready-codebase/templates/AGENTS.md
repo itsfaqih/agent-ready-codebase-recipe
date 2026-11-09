@@ -23,6 +23,8 @@ Every check here is a command with a deterministic verdict. A check done by hand
 
 ## Project facts
 
+- Install in a new worktree: `<ONE INSTALL COMMAND>`
+- Run a pinned tool in an unactivated shell: `<COMMAND>`
 - Dev URLs: `<DEV URL PATTERN>`
 - Tool guides: `<ONE POINTER PER CHOSEN TOOL THAT SHIPS AN AGENT GUIDE>`
 - Seeded users: `<ROLE: EMAIL / PASSWORD, ONE PER LINE>`
