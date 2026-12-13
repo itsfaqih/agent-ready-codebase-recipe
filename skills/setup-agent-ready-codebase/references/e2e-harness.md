@@ -10,7 +10,7 @@ A project with an e2e runner already keeps its config, `e2e/` layout, and specs:
 
 ## Configuration
 
-- Retries 0; fully parallel; `only`-style focus markers rejected in CI.
+- Retries 0; parallel with worker concurrency bounded below CPU core count (and longest specs scheduled first when spec runtimes vary widely); `only`-style focus markers rejected in CI.
 - A fixed 1280x720 viewport.
 - Video off by default. With `E2E_VIDEO=1` set, every test in the run is recorded, passed or failed, at the viewport's size so text in it stays legible.
 - A screenshot at the end of every test, and a trace kept on failure.
@@ -22,7 +22,7 @@ A project with an e2e runner already keeps its config, `e2e/` layout, and specs:
 - `test:e2e` builds the app, then runs the full suite.
 - `test:e2e:flow "<name>"` builds the app, then runs only tests whose title contains the name.
 
-Put the build inside the script itself; a pre-script hook is skipped by some task runners.
+Put the build inside the standalone scripts themselves (a pre-script hook is skipped by some task runners); when a combined verify script runs multiple suites against the production build, build once up front and share that build across suites.
 
 ## Global setup: dependencies and app
 

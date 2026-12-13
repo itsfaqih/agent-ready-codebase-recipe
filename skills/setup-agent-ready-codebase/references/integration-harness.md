@@ -6,7 +6,7 @@ A project with tests already keeps their layout: point the runner's file pattern
 
 The harness holds when:
 
-- **Two runner projects.** Unit and integration tests run as the two projects and scripts in `docs/testing.md`. Integration files match a naming pattern (`*.int.test.*`) and get a longer timeout.
+- **Two runner projects.** Unit and integration tests run as the two projects and scripts in `docs/testing.md`. Default unit tests to the lightweight host runtime (such as Node) and opt into a DOM emulator only on files that need DOM. Integration files match a naming pattern (`*.int.test.*`) and get a longer timeout.
 - **Global setup** starts the dependencies per the container rules in `docs/hermetic-dependencies.md`, runs migrations, and hands tests their connection details through the runner's context channel.
 - **Isolation is available.** A per-worker database created from a migrated template, or a transaction rolled back after each test, so `docs/testing.md` step 2 has something to build on.
 

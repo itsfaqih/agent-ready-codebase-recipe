@@ -46,6 +46,8 @@ Each project gets only the jobs below that its profile calls for, each done by a
 - An app driver the agent can use directly, whether the app runs in a browser, on a device, on a desktop or in a terminal
 - Wide events you can query per request, and product analytics that stays off outside production
 - Pull requests with annotated screenshots as evidence
+- Fast, profiled test and verification suites with bounded concurrency, event-driven waits, and shared builds, without weakening coverage or falsifiability
+- Lean agent instructions backed by an audit and blinded ablation eval, so enforceable rules move into checks and only prose that earns its context window stays
 
 ## How a run works
 
@@ -68,6 +70,7 @@ The instructions file holds one pointer per installed doc, each saying when to r
 | `testing.md` | you write or change a unit or integration test, or look for missing tests |
 | `hermetic-dependencies.md` | a test needs a database, queue, cloud service or third-party API |
 | `falsifiable-tests.md` | you write or review any test, or fix a bug |
+| `test-performance.md` | a test or verification suite is slow, or you tune a test harness or verify script |
 | `agent-access.md` | you add auth, a provider, a verification step or a seeded user |
 | `e2e.md` | you add or change a user flow or screen |
 | `component-tests.md` | you add or change a component or one of its states |
@@ -77,3 +80,4 @@ The instructions file holds one pointer per installed doc, each saying when to r
 | `screenshots.md` | you capture an image for a pull request or report |
 | `pull-requests.md` | you open or update a pull request |
 | `lessons.md` | you make the same mistake twice |
+| `agent-instructions.md` | you add, edit, or audit instructions, skills, editor rules, or architecture and spec docs |

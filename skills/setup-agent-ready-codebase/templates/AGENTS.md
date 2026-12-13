@@ -11,6 +11,7 @@ Every check here is a command with a deterministic verdict. A check done by hand
 - **Testing**: you write or change a unit or integration test, or look for missing tests → `docs/testing.md`
 - **Dependencies in tests**: a test needs a database, queue, cloud service, or third-party API → `docs/hermetic-dependencies.md`
 - **Falsifiable tests**: you write or review any test, or fix a bug → `docs/falsifiable-tests.md`
+- **Test performance**: a test or verification suite is slow, or you tune a test harness or verify script → `docs/test-performance.md`
 - **Agent access**: you add auth, a provider, a verification step, or a seeded user → `docs/agent-access.md`
 - **E2E**: you add or change a user flow or screen → `docs/e2e.md`
 - **Component tests**: you add or change a component or one of its states → `docs/component-tests.md`
@@ -20,6 +21,7 @@ Every check here is a command with a deterministic verdict. A check done by hand
 - **Screenshots**: you capture an image for a PR or report → `docs/screenshots.md`
 - **Pull request**: you open or update a PR → `docs/pull-requests.md`
 - **Lessons**: you make the same mistake twice (the user corrects it twice, or a fix undoes earlier work) → `docs/lessons.md`
+- **Agent instructions**: you add, edit, or audit instructions, skills, editor rules, or architecture and spec docs → `docs/agent-instructions.md`
 
 ## Project facts
 

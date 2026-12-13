@@ -8,11 +8,13 @@ Every check here is a command with a deterministic verdict. A check done by hand
 - **Worktrees**: you add a runtime, CLI tool, port, path, or env var → `docs/worktrees.md`
 - **Lint**: you add a file type or hit a lint finding → `docs/lint.md`
 - **Falsifiable tests**: you write or review any test, or fix a bug → `docs/falsifiable-tests.md`
+- **Test performance**: a test or verification suite is slow, or you tune a test harness or verify script → `docs/test-performance.md`
 - **Component tests**: you add or change a component or one of its states → `docs/component-tests.md`
 - **App use**: you interact with the running site directly → `docs/app-use.md`
 - **Screenshots**: you capture an image for a PR or report → `docs/screenshots.md`
 - **Pull request**: you open or update a PR → `docs/pull-requests.md`
 - **Lessons**: you make the same mistake twice (the user corrects it twice, or a fix undoes earlier work) → `docs/lessons.md`
+- **Agent instructions**: you add, edit, or audit instructions, skills, editor rules, or architecture and spec docs → `docs/agent-instructions.md`
 
 ## Project facts
 
