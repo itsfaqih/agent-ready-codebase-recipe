@@ -11,7 +11,7 @@ export const HERO_TITLE = "Make your agent's work verifiable in your repo";
 export const HERO_LEDE =
   "A skill that audits your repo and adds the checks your agent needs to catch its own mistakes before they reach your review.";
 
-export type ProblemId = "tests" | "sign-in" | "parallel" | "review" | "app" | "logs";
+export type ProblemId = "tests" | "sign-in" | "setup" | "parallel" | "review" | "app" | "logs";
 
 export const PROBLEMS: readonly {
   readonly id: ProblemId;
@@ -33,6 +33,13 @@ export const PROBLEMS: readonly {
     body: "It has no account to sign in with and no database it can reach, so you end up checking that work yourself.",
     before: "The agent stops at the login page and asks you to check.",
     after: "It signs in as a seeded test user and checks the page itself.",
+  },
+  {
+    id: "setup",
+    title: "Your agent can't set up the project",
+    body: "A new machine or worktree is missing the runtimes and CLI tools the project needs, so it stops and asks you to install them.",
+    before: "The Node version is wrong and a CLI is missing, so the agent asks you to fix its machine.",
+    after: "One command installs the pinned tools and the dependencies, in any new worktree.",
   },
   {
     id: "parallel",
@@ -83,7 +90,11 @@ export const RUN_STEPS: readonly { readonly label: string; readonly title: strin
 ];
 
 export const DOCS: readonly { readonly name: string; readonly file: string; readonly when: string }[] = [
-  { name: "Worktrees", file: "worktrees.md", when: "you add a port, path, compose service, migration or env var" },
+  {
+    name: "Worktrees",
+    file: "worktrees.md",
+    when: "you add a runtime, CLI tool, port, path, compose service, migration or env var",
+  },
   {
     name: "Dependencies in tests",
     file: "hermetic-dependencies.md",

@@ -5,7 +5,7 @@ Every check here is a command with a deterministic verdict. A check done by hand
 ## Read a doc when
 
 - **Stack**: you pick or swap a tool → `docs/stack.md`
-- **Worktrees**: you add a port, path, or env var → `docs/worktrees.md`
+- **Worktrees**: you add a runtime, CLI tool, port, path, or env var → `docs/worktrees.md`
 - **Lint**: you add a file type or hit a lint finding → `docs/lint.md`
 - **Falsifiable tests**: you write or review any test, or fix a bug → `docs/falsifiable-tests.md`
 - **Component tests**: you add or change a component or one of its states → `docs/component-tests.md`
@@ -16,6 +16,8 @@ Every check here is a command with a deterministic verdict. A check done by hand
 
 ## Project facts
 
+- Install in a new worktree: `mise install`, which also runs `vp install`.
+- Run a pinned tool in an unactivated shell: `mise exec -- <tool>`.
 - Dev URLs: `https://agent-ready-codebase-recipe.localhost`, with the branch name prepended as a subdomain in a linked worktree.
 - Tool guides: the agent-browser skill, installed by pnpm into `.claude/skills/`, and the Vite+ guide in `node_modules/vite-plus/AGENTS.md`.
 - Run package scripts with `vp run <script>`. The built-in `vp dev` and `vp build` start plain Vite, without Astro.

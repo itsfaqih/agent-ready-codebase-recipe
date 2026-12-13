@@ -4,7 +4,8 @@ The tools this project uses, chosen with the user during setup. The other docs n
 
 | Job | Tool |
 | --- | --- |
-| Node version and package commands | Vite+ (`vp`) over Node 24 |
+| Toolchain manager | mise, for `vp`, `gh`, Git LFS and ffmpeg, pinned in `mise.toml`. `vp` cannot pin those CLIs, so mise covers them and leaves Node and pnpm to `vp`. |
+| Node version and package commands | Vite+ (`vp`) over Node 24, pinned in `.node-version` |
 | Dependency manager | pnpm 12 (pinned in `packageManager`) |
 | Site framework | Astro 7, static output |
 | Styling | Vanilla Extract |
@@ -18,7 +19,7 @@ The tools this project uses, chosen with the user during setup. The other docs n
 | Git hooks | Vite+ (`vp config`), in `.vite-hooks/` |
 | Images and video in the repo | Git LFS, tracked by file extension in `.gitattributes`; `.vite-hooks/pre-push` runs `git lfs pre-push`, because the Vite+ hooks path replaces the hooks LFS installs |
 | Hosting | Cloudflare Pages project `agent-ready` (itsfaqih account), connected to GitHub: each push to `main` runs `pnpm run build` and publishes `site/dist` to https://agent-ready.itsfaqih.dev; pull requests get preview links |
-| CI | GitHub Actions, with Vite+ set up by `voidzero-dev/setup-vp` |
+| CI | GitHub Actions, with `mise.toml` installed by `jdx/mise-action` |
 
 Rules:
 

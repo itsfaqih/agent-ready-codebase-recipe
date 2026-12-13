@@ -5,7 +5,7 @@ Every check here is a command with a deterministic verdict. A check done by hand
 ## Read a doc when
 
 - **Stack**: you pick or swap a tool, or start or restructure a backend, frontend, or infrastructure → `docs/stack.md`
-- **Worktrees**: you add a port, path, compose service, migration, or env var → `docs/worktrees.md`
+- **Worktrees**: you add a runtime, CLI tool, port, path, compose service, migration, or env var → `docs/worktrees.md`
 - **Lint**: you add a file type or hit a lint finding → `docs/lint.md`
 - **Boundaries**: you handle input from outside the program (HTTP, database, env, JSON) or branch on a union → `docs/boundaries.md`
 - **Testing**: you write or change a unit or integration test, or look for missing tests → `docs/testing.md`

@@ -10,6 +10,7 @@ You let your agent do the work, but what you deliver is about the same as before
 
 - **The tests your agent writes aren't reliable.** Thousands of unit tests pass, yet none of them use the tools you run in your real environment.
 - **Many checks still need you.** Your agent can't sign in, use a real account or reach a live database on its own, so you end up checking its work yourself.
+- **Your agent can't set up the project.** A new machine or worktree is missing the runtimes and CLI tools the project needs, so it stops and asks you to install them.
 - **Agents can't run the project at the same time.** Two agents running at once fight over ports, files and one local database.
 - **You still review what a tool could check.** Formatting slips and lint errors reach your review, when a linter and formatter could have rejected them first.
 - **Your agent can't use your app.** It can't open the app and go through it as a user would, so it never sees what its change does.
@@ -48,7 +49,7 @@ Each project gets only the jobs below that its profile calls for, each done by a
 
 ## How a run works
 
-<img src="assets/how-it-works.svg" alt="What setup-agent-ready-codebase does, in three steps. The problem: you let your agent do the work, but what you deliver is about the same as before. The tests your agent writes aren't reliable, many checks still need you, agents can't run the project at the same time, you still review what a tool could check, your agent can't use your app, and your logs are hard to read and query. The fix: you run one command, and the skill learns what your project is and which areas it needs, asks which tools you want and how strict the checks should be, adds only what is missing, and looks again until nothing is left to add. It checks twelve areas: tools, parallel work, linting, tests, sign-in, end-to-end or component tests, app use, logging, pull request proof, lessons, test review and instructions file. The result: your agent's work is verifiable in your repo. It can change code, run checks, capture proof and open a pull request, guided by a short AGENTS.md that points to one guide per topic." width="900">
+<img src="assets/how-it-works.svg" alt="What setup-agent-ready-codebase does, in three steps. The problem: you let your agent do the work, but what you deliver is about the same as before. The tests your agent writes aren't reliable, many checks still need you, agents can't run the project at the same time, you still review what a tool could check, your agent can't use your app, your logs are hard to read and query, and your agent can't set up the project on a new machine or worktree. The fix: you run one command, and the skill learns what your project is and which areas it needs, asks which tools you want and how strict the checks should be, adds only what is missing, and looks again until nothing is left to add. It checks twelve areas: tools, parallel work, linting, tests, sign-in, end-to-end or component tests, app use, logging, pull request proof, lessons, test review and instructions file. The result: your agent's work is verifiable in your repo. It can change code, run checks, capture proof and open a pull request, guided by a short AGENTS.md that points to one guide per topic." width="900">
 
 1. **Audit.** The skill writes a profile of the project, proposes a depth for each stage (`full`, `light` or `n/a`) for you to confirm, then checks each stage against the project and marks it `done`, `partial` or `missing`, citing the command output or file that shows it.
 2. **Fill the gaps.** It leaves `done` stages alone, adds what is missing to `partial` stages, and builds `missing` stages from scratch. It merges an existing doc instead of overwriting it, and the report lists every conflict.
@@ -61,7 +62,7 @@ The instructions file holds one pointer per installed doc, each saying when to r
 | Doc in `docs/` | Read it when |
 | --- | --- |
 | `stack.md` | you pick or swap a tool, or start or restructure a backend, frontend or infrastructure |
-| `worktrees.md` | you add a port, path, compose service, migration or env var |
+| `worktrees.md` | you add a runtime, CLI tool, port, path, compose service, migration or env var |
 | `lint.md` | you add a file type or hit a lint finding |
 | `boundaries.md` | you handle input from outside the program or branch on a union |
 | `testing.md` | you write or change a unit or integration test, or look for missing tests |

@@ -78,6 +78,34 @@ const is = (id: ProblemId, which: "before" | "after") => problem === id && side 
   )
 }
 {
+  is("setup", "before") && (
+    <div class={css.terminal}>
+      <div class={css.termBar}><span class={css.lights}><span class={css.light} /><span class={css.light} /><span class={css.light} /></span>acme-web</div>
+      <div class={css.termBody}>
+        <span class={css.line} data-print><span class={css.sigil}>❯</span><span data-tone="bright">npm install</span></span>
+        <span class={css.line} data-print><span data-tone="bad">needs node 24, found 18</span></span>
+        <span class={css.line} data-print><span class={css.sigil}>❯</span><span data-tone="bright">npm run lint</span></span>
+        <span class={css.line} data-print><span data-tone="bad">actionlint: command not found</span></span>
+      </div>
+    </div>
+  )
+}
+{
+  is("setup", "after") && (
+    <div class={css.terminal}>
+      <div class={css.termBar}><span class={css.lights}><span class={css.light} /><span class={css.light} /><span class={css.light} /></span>acme-web</div>
+      <div class={css.termBody}>
+        <span class={css.line} data-print><span class={css.sigil}>❯</span><span data-tone="bright">mise install</span></span>
+        <span class={css.line} data-print><span data-tone="ok">✓</span> <span class={css.cell} style="--w:14ch">node</span><span data-tone="faint">24.22.2</span></span>
+        <span class={css.line} data-print><span data-tone="ok">✓</span> <span class={css.cell} style="--w:14ch">actionlint</span><span data-tone="faint">1.7.7</span></span>
+        <span class={css.line} data-print><span data-tone="ok">✓</span> dependencies</span>
+        <span class={css.line} data-print><span class={css.sigil}>❯</span><span data-tone="bright">npm run lint</span></span>
+        <span class={css.line} data-print><span data-tone="ok">lint passed</span></span>
+      </div>
+    </div>
+  )
+}
+{
   is("parallel", "before") && (
     <div class={css.terminal}>
       <div class={css.termBar}><span class={css.lights}><span class={css.light} /><span class={css.light} /><span class={css.light} /></span>2 agents</div>
